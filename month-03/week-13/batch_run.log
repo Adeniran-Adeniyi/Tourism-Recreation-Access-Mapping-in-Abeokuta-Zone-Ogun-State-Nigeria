@@ -1,0 +1,42 @@
+2026-11-28 11:42:41,824 ERROR Failed on akinyele.csv: The 'schema' argument is not supported with the 'pyogrio' engine.
+2026-11-28 11:42:41,975 ERROR Failed on egbeda.csv: missing columns: ['latitude', 'longitude']
+2026-11-28 11:42:42,038 ERROR Failed on ibadan_north.csv: The 'schema' argument is not supported with the 'pyogrio' engine.
+2026-11-28 11:42:42,104 ERROR Failed on ibadan_north_east.csv: The 'schema' argument is not supported with the 'pyogrio' engine.
+2026-11-28 11:42:42,218 ERROR Failed on ibadan_south_west.csv: The 'schema' argument is not supported with the 'pyogrio' engine.
+2026-11-28 11:42:42,337 ERROR Failed on ido.csv: The 'schema' argument is not supported with the 'pyogrio' engine.
+2026-11-28 11:58:12,899 INFO Coverted akinyele.csv: 29 points
+2026-11-28 11:58:12,912 INFO Finished 1 files in 0f seconds
+2026-11-28 11:58:12,943 ERROR Failed on egbeda.csv: missing columns: ['latitude', 'longitude']
+2026-11-28 11:58:12,962 INFO Finished 2 files in 0f seconds
+2026-11-28 11:58:13,155 INFO Coverted ibadan_north.csv: 28 points
+2026-11-28 11:58:13,162 INFO Finished 3 files in 1f seconds
+2026-11-28 11:58:13,295 INFO Coverted ibadan_north_east.csv: 21 points
+2026-11-28 11:58:13,300 INFO Finished 4 files in 1f seconds
+2026-11-28 11:58:13,557 INFO Coverted ibadan_south_west.csv: 17 points
+2026-11-28 11:58:13,560 INFO Finished 5 files in 1f seconds
+2026-11-28 11:58:13,724 INFO Coverted ido.csv: 10 points
+2026-11-28 11:58:13,736 INFO Finished 6 files in 1f seconds
+2026-11-28 11:59:46,226 INFO Skipping akinyele.csv, output already exists
+2026-11-28 11:59:46,239 INFO Finished 1 files in 0f seconds
+2026-11-28 11:59:46,254 ERROR Failed on egbeda.csv: missing columns: ['latitude', 'longitude']
+2026-11-28 11:59:46,258 INFO Finished 2 files in 0f seconds
+2026-11-28 11:59:46,265 INFO Skipping ibadan_north.csv, output already exists
+2026-11-28 11:59:46,270 INFO Finished 3 files in 0f seconds
+2026-11-28 11:59:46,282 INFO Skipping ibadan_north_east.csv, output already exists
+2026-11-28 11:59:46,286 INFO Finished 4 files in 0f seconds
+2026-11-28 11:59:46,297 INFO Skipping ibadan_south_west.csv, output already exists
+2026-11-28 11:59:46,301 INFO Finished 5 files in 0f seconds
+2026-11-28 11:59:46,311 INFO Skipping ido.csv, output already exists
+2026-11-28 11:59:46,316 INFO Finished 6 files in 0f seconds
+2026-11-28 12:04:53,304 INFO Skipping akinyele.csv, output already exists
+2026-11-28 12:04:53,313 INFO Finished 1 files in 0f seconds
+2026-11-28 12:04:53,654 INFO Coverted egbeda.csv: 15 points
+2026-11-28 12:04:53,660 INFO Finished 2 files in 0f seconds
+2026-11-28 12:04:53,674 INFO Skipping ibadan_north.csv, output already exists
+2026-11-28 12:04:53,679 INFO Finished 3 files in 0f seconds
+2026-11-28 12:04:53,694 INFO Skipping ibadan_north_east.csv, output already exists
+2026-11-28 12:04:53,701 INFO Finished 4 files in 0f seconds
+2026-11-28 12:04:53,719 INFO Skipping ibadan_south_west.csv, output already exists
+2026-11-28 12:04:53,726 INFO Finished 5 files in 0f seconds
+2026-11-28 12:04:53,739 INFO Skipping ido.csv, output already exists
+2026-11-28 12:04:53,744 INFO Finished 6 files in 0f seconds
