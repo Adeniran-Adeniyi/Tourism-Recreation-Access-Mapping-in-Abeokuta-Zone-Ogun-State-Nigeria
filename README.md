@@ -48,6 +48,7 @@
 - [x] week 10, Geopandas loaded, checked, joined and mapped
 - [x] week 11, reprojection, spatial operation and fix geometry
 - [x] week 12, inspect raster data, clipped raster, zonal statistics, NDVI and reproject raster
+- [ ] week 13, Batch convert L.G.A fecility with logging
 
 ---
 
