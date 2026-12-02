@@ -24,15 +24,12 @@ OUTPUT_FOLDER = Path("data/processed/processed_image")
 STUDY_AREA = Path("05-data-used/processed/ABK_boundary.gpkg")
 SUMMARY_FILE = Path("month-03/week-13/my_batch_summary.csv")
 LOG_FILE = Path("month-03/week-13/my_batch_run.log")
-OVERWRITE = False
-
-# fallback nodata for float rasters that have none set
+OVERWRITE = True
 DEFAULT_NODATA = -9999.0
 
 
 # logging
 LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
-
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)s %(message)s",
@@ -49,7 +46,6 @@ logging.getLogger("pyogrio").setLevel(logging.WARNING)
 # choose a nodata value
 def get_nodata(src):
     """Use the raster's nodata; otherwise pick a safe default for its dtype."""
-
     if src.nodata is not None:
         return src.nodata
 
@@ -58,7 +54,6 @@ def get_nodata(src):
     if np.issubdtype(dtype, np.floating):
         return DEFAULT_NODATA
 
-    # Landsat integer bands (uint16) use 0 as the fill value
     if np.issubdtype(dtype, np.unsignedinteger):
         return 0
 
@@ -74,11 +69,10 @@ def clip_raster(path_raster, study_area):
         if src.crs is None:
             raise ValueError("Raster has no CRS defined")
 
-        # reproject study area to this raster's CRS
-        # (scenes can be in different UTM zones, so do it per raster)
+        # reproject study area to this raster's crs
         study_area = study_area.to_crs(src.crs)
 
-        # skip scenes that do not cover the study area
+        # skip rasters that do not cover the study area
         raster_box = box(*src.bounds)
 
         if not study_area.geometry.intersects(raster_box).any():
@@ -86,6 +80,7 @@ def clip_raster(path_raster, study_area):
 
         nodata = get_nodata(src)
 
+        # clip raster
         clipped, clipped_transform = mask(
             src,
             study_area.geometry,
@@ -93,6 +88,7 @@ def clip_raster(path_raster, study_area):
             nodata=nodata
         )
 
+        # update metadata
         profile = src.profile.copy()
 
         profile.update(
@@ -112,15 +108,26 @@ def process_one(path_raster, study_area):
     out_path = OUTPUT_FOLDER / f"{path_raster.stem}_clip.tif"
 
     if out_path.exists() and not OVERWRITE:
-        logging.info("Skipping %s, output already exists", path_raster.name)
+
+        logging.info(
+            "Skipping %s, output already exists",
+            path_raster.name
+        )
+
         return {"file": path_raster.name, "status": "skipped"}
 
     clipped, profile = clip_raster(path_raster, study_area)
 
     if clipped is None:
-        logging.warning("No overlap with study area: %s", path_raster.name)
+
+        logging.warning(
+            "No overlap with study area: %s",
+            path_raster.name
+        )
+
         return {"file": path_raster.name, "status": "no_overlap"}
 
+    # save clipped raster (overwrites any existing file)
     with rasterio.open(out_path, "w", **profile) as dst:
         dst.write(clipped)
 
@@ -136,10 +143,14 @@ def main():
 
     # check input paths
     if not INPUT_FOLDER.exists():
-        raise FileNotFoundError(f"Input folder not found: {INPUT_FOLDER}")
+        raise FileNotFoundError(
+            f"Input folder not found: {INPUT_FOLDER}"
+        )
 
     if not STUDY_AREA.exists():
-        raise FileNotFoundError(f"Study area not found: {STUDY_AREA}")
+        raise FileNotFoundError(
+            f"Study area not found: {STUDY_AREA}"
+        )
 
     # create output folders
     OUTPUT_FOLDER.mkdir(parents=True, exist_ok=True)
@@ -154,11 +165,10 @@ def main():
     if study_area.crs is None:
         raise ValueError("Study area has no CRS defined")
 
-    # find rasters; Landsat files are often uppercase (.TIF), so match
-    # the extension case-insensitively
+    # find rasters, sorted; the bracket patterns match .tif/.TIF/.tiff/.TIFF
     raster_files = sorted(
-        p for p in INPUT_FOLDER.iterdir()
-        if p.is_file() and p.suffix.lower() in {".tif", ".tiff"}
+        list(INPUT_FOLDER.glob("*.[tT][iI][fF]"))
+        + list(INPUT_FOLDER.glob("*.[tT][iI][fF][fF]"))
     )
 
     if not raster_files:
@@ -169,19 +179,33 @@ def main():
 
     results = []
 
+    # loop through every raster
     for path_raster in raster_files:
 
         try:
-            results.append(process_one(path_raster, study_area))
+            results.append(
+                process_one(path_raster, study_area)
+            )
 
         except Exception as error:
-            logging.error("Failed on %s: %s", path_raster.name, error)
-            results.append({"file": path_raster.name, "status": "failed"})
 
-    # save summary
+            logging.error(
+                "Failed on %s: %s",
+                path_raster.name,
+                error
+            )
+
+            results.append({
+                "file": path_raster.name,
+                "status": "failed"
+            })
+
+    # create summary
     summary = pd.DataFrame(results)
+
     summary.to_csv(SUMMARY_FILE, index=False)
 
+    # calculate processing time
     elapsed = time.perf_counter() - start
 
     logging.info(

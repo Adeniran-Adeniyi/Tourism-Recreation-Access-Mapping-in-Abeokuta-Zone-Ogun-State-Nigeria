@@ -81,8 +81,12 @@
 | Ifo | 51.3 |
 | Obafemi-Owode | 84.8 |
 | Odeda | 133.1 |
-
-
+---
+#### **week 13:** Batch convert L.G.A fecility with logging
+> created a batch that Convert every facilities CSV in a Folder into a Geopakage of points with logging
+**Idependent Challenge**
+* i create a batch that choose a nodata value and  Clip every .TIFF in a folder to my study area
+* 2 .tiff was found and finished 2 files in 4.5 seconds
 
 ---
 > Adeniran Adeniyi Damilola · GeoDev Lab Africa
