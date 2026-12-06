@@ -49,6 +49,7 @@
 - [x] week 11, reprojection, spatial operation and fix geometry
 - [x] week 12, inspect raster data, clipped raster, zonal statistics, NDVI and reproject raster
 - [ ] week 13, Batch convert L.G.A fecility with logging
+- [ ] week 14, Geospatial python and Automation
 
 ---
 
@@ -88,7 +89,11 @@
 **Idependent Challenge**
 * i create a batch that choose a nodata value and  Clip every .TIFF in a folder to my study area
 * 2 .tiff was found and finished 2 files in 4.5 seconds
+---
+#### **week 14:** Geospatial python and Automation
 
+**reflection**
+> At first, my plan was to map the tourist sites in Abeokuta zone, show how visitors can reach them and find the hotels close by. I then saw that "how visitors reach them" needs a starting point, so I used the Wole Soyinka Train Station at Laderin, since the airport is not in Abeokuta. With the road network and an OD cost matrix, I found Continental Suites Ltd as the best placed hotel. Five tourist sites are within 2.10 km of it, the hotel is 6.82 km from the station, and the total trip is 13.67 km. I learnt that the answer depends on how you rank: if I rank by total trip, Providence Hotel & Suites wins at 11.15 km, so the ranking rule is part of the result. I also learnt that a script can run without error and still give wrong distances, like when my coordinates were swapped and some hotel names were repeated, so I now check my inputs and read the log before trusting any output. Next time, I will fix the starting point in my plan from the beginning, remove duplicate hotels first, and use travel time instead of only distance.
 ---
 > Adeniran Adeniyi Damilola · GeoDev Lab Africa
 > Learn. Build. Collaborate. Transform.
