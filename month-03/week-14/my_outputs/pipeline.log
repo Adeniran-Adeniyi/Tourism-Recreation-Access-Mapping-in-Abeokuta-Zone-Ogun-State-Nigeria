@@ -1,0 +1,14 @@
+2026-12-06 18:55:44,612 INFO Loaded 12 tourist sites, 49 hotels, 588 road features
+2026-12-06 18:55:49,556 INFO Road graph: 28831 nodes, 58164 edges
+2026-12-06 18:55:57,909 INFO BEST HOTEL: Continental Suites Ltd
+2026-12-06 18:55:57,910 INFO   Station to hotel: 6.82 km
+2026-12-06 18:55:57,910 INFO   Hotel to its 5 closest sites: 6.85 km (one way)
+2026-12-06 18:55:57,911 INFO   TOTAL TRIP: 13.67 km
+2026-12-06 18:55:57,911 INFO Analysis complete: 49 hotels ranked
+2026-12-06 18:55:57,916 INFO Check passed: all sites within 1500 m of a road
+2026-12-06 18:55:57,918 INFO Check passed: all hotels within 1500 m of a road
+2026-12-06 18:55:57,918 INFO Check passed: origin is 1136 m from a road
+2026-12-06 18:55:57,993 INFO Created 1 records
+2026-12-06 18:55:58,189 INFO Created 5 records
+2026-12-06 18:55:59,362 INFO Wrote outputs to month-03\week-14\my_outputs
+2026-12-06 18:55:59,363 INFO Pipeline finished in 14.9 seconds
